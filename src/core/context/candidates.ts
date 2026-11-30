@@ -58,6 +58,7 @@ export function gatherCandidates(root: string, request: string, scope: string[])
 
   const byPath = new Map<string, Candidate>();
   for (const path of files) {
+    if (path.startsWith('.agent-optimizer/')) continue; // our own state is never context
     const c: Candidate = { path, score: 0, reasons: [], text: null, exclusion: pathExclusion(path) };
     byPath.set(path, c);
 

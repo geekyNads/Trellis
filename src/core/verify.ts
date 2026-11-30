@@ -7,6 +7,8 @@ import { addEvidence, getTask, listEvidence, setState, type EvidenceRow } from '
 import { allowedCommands, type Criterion, type TaskSpec } from './task-spec.js';
 
 const MAX_EXCERPT = 4000;
+// Test runners print a zero count when no test ran (node --test, vitest, jest, pytest).
+const ZERO_TESTS = /\btests\s+0\b|No test files found|\b0 tests? (ran|passed|collected)|\bcollected 0 items\b|\bNo tests found\b/i;
 
 export function kindOf(command: string): string {
   if (/\btest\b|\bvitest\b|\bjest\b/.test(command)) return 'test';
@@ -69,6 +71,10 @@ export function evaluateCriteria(root: string, spec: TaskSpec, evidence: Evidenc
     const runs = evidence.filter((e) => e.kind === c.evidence && spec.verificationCommands.includes(e.command));
     const latest = runs[runs.length - 1];
     if (!latest) return { id: c.id, text: c.text, status: 'unverified', evidence: `no recorded ${c.evidence} run` };
+    // A run that exits 0 but executed no tests is not evidence that tests pass.
+    if (latest.kind === 'test' && latest.exit_code === 0 && ZERO_TESTS.test(latest.output_excerpt)) {
+      return { id: c.id, text: c.text, status: 'unverified', evidence: `${latest.command} exited 0 but ran no tests (evidence #${latest.id})` };
+    }
     const line = `${latest.command} → exit ${latest.exit_code} (evidence #${latest.id})`;
     return latest.exit_code === 0
       ? { id: c.id, text: c.text, status: 'met', evidence: line }
