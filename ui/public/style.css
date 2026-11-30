@@ -1,0 +1,76 @@
+:root {
+  --bg: #000;
+  --fg: #33ff66;
+  --dim: #1d7a3a;
+  --line: #1d7a3a;
+  --amber: #ffb000;
+  --red: #ff3b3b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body {
+  font: 13px/1.45 ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  min-height: 100vh;
+  padding: 0 16px 16px;
+}
+header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); padding: 12px 0 8px; }
+.logo { margin: 0; font-size: 15px; font-weight: 700; }
+.status { display: flex; gap: 16px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+button {
+  background: var(--bg); color: var(--fg); border: 1px solid var(--fg);
+  font: inherit; padding: 4px 10px; cursor: pointer; border-radius: 0;
+}
+button:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+button:disabled { color: var(--dim); border-color: var(--dim); cursor: default; }
+main {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-areas:
+    "pipeline terminal"
+    "files terminal"
+    "state tests";
+  gap: 12px;
+  padding-top: 12px;
+}
+.panel { border: 1px solid var(--line); padding: 8px 10px; min-width: 0; }
+.panel h2 { margin: 0 0 8px; font-size: 12px; font-weight: 700; text-transform: lowercase; letter-spacing: 0.04em; }
+.pipeline { grid-area: pipeline; }
+.terminal { grid-area: terminal; display: flex; flex-direction: column; }
+.files { grid-area: files; }
+.state { grid-area: state; }
+.tests { grid-area: tests; }
+.dim { color: var(--dim); }
+ol { margin: 0; padding-left: 0; list-style: none; }
+ol li { padding: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mark { display: inline-block; width: 4ch; }
+.s-run .mark { color: var(--amber); }
+.s-ok .mark { color: var(--fg); }
+.s-fail .mark { color: var(--red); }
+.log {
+  flex: 1; min-height: 520px; max-height: 70vh; overflow: auto;
+  background: #000; border: 1px solid var(--dim); padding: 8px; white-space: pre-wrap; word-break: break-word;
+}
+.log .cmd { color: #fff; font-weight: 700; margin-top: 6px; }
+.log .stderr { color: var(--amber); }
+.log .agent { color: var(--dim); }
+.log .exit { color: var(--dim); }
+.log .exit.bad { color: var(--red); }
+.log .sys { color: var(--dim); }
+pre { margin: 0; white-space: pre; overflow: auto; }
+#tree { max-height: 320px; overflow: auto; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 10px; }
+th, td { text-align: left; padding: 2px 6px 2px 0; border-bottom: 1px dashed var(--dim); vertical-align: top; }
+th { color: var(--dim); font-weight: 400; }
+td.num { text-align: right; }
+.tests-out { max-height: 380px; overflow: auto; color: var(--fg); margin-top: 6px; }
+.tests-out .fail { color: var(--red); }
+.tests-out .pass { color: var(--fg); }
+.tests-out .warn { color: var(--amber); }
+footer { padding-top: 12px; }
+.cursor::after { content: "_"; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; grid-template-areas: "pipeline" "terminal" "files" "state" "tests"; }
+  .log { min-height: 300px; }
+}

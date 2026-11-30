@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-optimizer console</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <pre class="logo">agent-optimizer // console</pre>
+  <div class="status"><span id="conn">idle</span><span id="repo"></span></div>
+</header>
+
+<nav class="controls">
+  <button data-scenario="happy">run: happy path</button>
+  <button data-scenario="safety">run: safety</button>
+  <button id="tests-btn">run: test suite</button>
+  <button id="clear-btn">clear</button>
+  <span id="scenario-title" class="dim"></span>
+</nav>
+
+<main>
+  <section class="panel pipeline">
+    <h2>pipeline</h2>
+    <ol id="steps"><li class="dim">no run yet</li></ol>
+  </section>
+
+  <section class="panel terminal">
+    <h2>live output <span class="dim">(stdout / stderr, as they happen)</span></h2>
+    <div id="log" class="log"></div>
+  </section>
+
+  <section class="panel files">
+    <h2>sandbox tree</h2>
+    <pre id="tree" class="dim">waiting for a run</pre>
+  </section>
+
+  <section class="panel state">
+    <h2>state.db</h2>
+    <div id="db" class="dim">waiting for a run</div>
+  </section>
+
+  <section class="panel tests">
+    <h2>test suite</h2>
+    <div id="tests-summary" class="dim">not run</div>
+    <pre id="tests-out" class="tests-out"></pre>
+  </section>
+</main>
+
+<footer class="dim">runs the real CLI in temporary copies of fixtures; your repository is never touched.</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
