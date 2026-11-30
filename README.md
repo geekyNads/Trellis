@@ -30,7 +30,6 @@ Status: all six phases are built and tested locally (43 tests). Not yet run insi
 ```bash
 git clone https://github.com/geekyNads/Trellis.git
 cd Trellis
-git checkout phases-2-6   # until PR #3 is merged; after that, stay on main
 ```
 
 ### 2. Install dependencies and build
