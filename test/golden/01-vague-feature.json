@@ -1,0 +1,14 @@
+{
+  "id": "task-20261130-0001",
+  "request": "add a subtract helper and make sure it is tested",
+  "goal": "Add a tested subtract function beside add",
+  "scope": ["src/index.ts", "new:src/index.test.ts"],
+  "nonGoals": ["change add"],
+  "constraints": [],
+  "assumptions": ["numbers only"],
+  "requirements": ["export subtract(a, b) from src/index.ts", "add a test file for subtract"],
+  "acceptanceCriteria": [{"id": "ac1", "text": "npm test passes", "evidence": "test"}],
+  "verificationCommands": ["npm test"],
+  "risk": "low",
+  "state": "ready"
+}

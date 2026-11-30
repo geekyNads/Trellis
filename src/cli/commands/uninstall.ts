@@ -24,11 +24,7 @@ export async function runUninstall(cwd: string, flags: { yes: boolean }): Promis
     return 0;
   }
 
-  const result = applyUninstall(root, plan);
+  applyUninstall(root, plan);
   console.log('Uninstalled.');
-  if (result.leftover.length) {
-    console.log('Kept files we did not create:');
-    for (const f of result.leftover) console.log(`  ${f}`);
-  }
   return 0;
 }

@@ -1,0 +1,14 @@
+{
+  "id": "task-20261130-0002",
+  "request": "rename add to sum everywhere",
+  "goal": "Rename the add function to sum",
+  "scope": ["src/index.ts"],
+  "nonGoals": [],
+  "constraints": [],
+  "assumptions": [],
+  "requirements": ["rename the exported function add to sum in src/index.ts"],
+  "acceptanceCriteria": [{"id": "ac1", "text": "build passes", "evidence": "build"}],
+  "verificationCommands": ["npm run build"],
+  "risk": "low",
+  "state": "ready"
+}

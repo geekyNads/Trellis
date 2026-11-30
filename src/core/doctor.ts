@@ -70,7 +70,7 @@ export function runDoctor(d: Detection): Check[] {
     checks.push({
       name: `agent: ${a.id}`,
       status: 'info',
-      detail: a.detected ? `detected (${a.reason}); adapter install arrives in Phase 4` : 'not detected',
+      detail: a.detected ? `detected (${a.reason}); install with \`agent-optimizer adapter ${a.id}\`` : 'not detected',
     });
   }
 

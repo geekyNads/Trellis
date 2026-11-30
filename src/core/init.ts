@@ -1,4 +1,4 @@
-// init: plan (read-only) then apply (after approval). Phase 1 writes only .agent-optimizer/ and a .gitignore block.
+// init: plan (read-only) then apply (after approval). Writes only .agent-optimizer/ and a .gitignore block; adapters are installed separately.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { STATE_DIR, CONFIG_FILE, defaultConfig, serializeConfig } from './config.js';

@@ -1,0 +1,15 @@
+{
+  "id": "task-20261130-0005",
+  "request": "clean up the layout",
+  "goal": "Tidy the page layout",
+  "scope": ["src/index.ts"],
+  "nonGoals": [],
+  "constraints": [],
+  "assumptions": [],
+  "clarifyingQuestion": "Which page should the layout change apply to?",
+  "requirements": [],
+  "acceptanceCriteria": [{"id": "ac1", "text": "layout reviewed by the developer", "evidence": "manual"}],
+  "verificationCommands": [],
+  "risk": "medium",
+  "state": "clarifying"
+}
