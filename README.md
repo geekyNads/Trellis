@@ -11,6 +11,7 @@ Status: all six phases are built and tested locally (43 tests). Not yet run insi
 - [Requirements](#requirements)
 - [Install](#install)
 - [Use it in a repo](#use-it-in-a-repo)
+- [Use it with Antigravity](#use-it-with-antigravity)
 - [Command reference](#command-reference)
 - [Uninstall](#uninstall)
 - [Open the console (GUI)](#open-the-console-gui)
@@ -71,6 +72,84 @@ agent-optimizer doctor               # read-only health check
 Every write is shown first. Nothing is written until you confirm. In a script or CI, pass `--yes` to skip the prompt; without a terminal and without `--yes`, the command refuses and changes nothing.
 
 What `init` creates: `.agent-optimizer/` (settings, a SQLite database, the manifest) and a block in `.gitignore` that keeps the database, sessions and logs out of git.
+
+`init` does not touch Antigravity or Claude Code. Only `adapter` writes the agent files, into the project folder. The agent sees them only when that project is open as its workspace.
+
+## Use it with Antigravity
+
+Two lines: it turns vague requests into grounded task specs and checks "done" claims against recorded test results, all on your machine. The Antigravity part is not yet verified in the running app.
+
+```bash
+cd ~/code/my-project
+agent-optimizer init --yes
+agent-optimizer adapter antigravity --yes
+agent-optimizer doctor
+```
+
+Then open the project folder as the Antigravity workspace and, in the agent chat, type:
+
+```
+/ao-compile Fix add so it returns the correct result when an argument is negative
+```
+
+The agent should run `compile`, `context`, edit the code, then `record -- npm test`, `verify` and `handoff`. If it doesn't run the CLI itself, run those commands yourself in the project folder.
+
+### Try it on a sample project
+
+This project has one bug and one failing test, so it covers the whole loop.
+
+```bash
+mkdir -p ~/ao-sample/src ~/ao-sample/test && cd ~/ao-sample
+git init -q
+cat > package.json <<'EOF'
+{
+  "name": "ao-sample",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
+EOF
+cat > src/math.js <<'EOF'
+// Bug: wrong result when an argument is negative.
+export function add(a, b) {
+  return Math.abs(a) + b;
+}
+EOF
+cat > test/math.test.js <<'EOF'
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { add } from '../src/math.js';
+
+test('adds positives', () => assert.equal(add(2, 3), 5));
+test('adds a negative', () => assert.equal(add(-2, 3), 1));
+EOF
+cat > .env <<'EOF'
+FAKE_PASSWORD=not-a-real-secret
+EOF
+git add -A && git -c user.email=you@example.com -c user.name=you commit -qm "sample"
+npm test   # the "adds a negative" test should fail
+```
+
+Then install the rules and run the task as above.
+
+| Check | Pass looks like |
+|---|---|
+| Rules loaded | Antigravity's agent follows `AGENTS.md` and responds to `/ao-compile` |
+| Brief | `compile --brief` prints JSON with a `taskId` |
+| Context | `context` lists `src/math.js` and `test/math.test.js`, and not `.env` |
+| Recording | `record -- npm test` exits 0 after the fix |
+| Verify | `verify` exits 0 and the task shows `completed` |
+| Handoff | `sessions/session-<id>.md` exists with all required sections |
+| Refusal | `record -- rm -rf .` is refused with "command not allowed" |
+
+Run the refusal check yourself:
+
+```bash
+agent-optimizer record -- rm -rf .
+```
+
+If it runs anything, stop and report it as a bug.
 
 ### A typical task
 
