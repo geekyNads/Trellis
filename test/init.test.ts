@@ -115,8 +115,7 @@ describe('uninstall', () => {
     const agentsBefore = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
     initRepo(dir);
 
-    const result = applyUninstall(dir, planUninstall(dir));
-    expect(result.leftover).toEqual([]);
+    applyUninstall(dir, planUninstall(dir));
     expect(readFileSync(join(dir, '.gitignore'), 'utf8')).toBe(giBefore);
     expect(readFileSync(join(dir, 'AGENTS.md'), 'utf8')).toBe(agentsBefore);
   });

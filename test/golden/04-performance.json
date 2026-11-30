@@ -1,0 +1,14 @@
+{
+  "id": "task-20261130-0004",
+  "request": "make the add function faster",
+  "goal": "Reduce the cost of add without changing its results",
+  "scope": ["src/index.ts"],
+  "nonGoals": ["add new dependencies"],
+  "constraints": ["results must not change"],
+  "assumptions": ["add is called in a hot loop"],
+  "requirements": ["measure before and after", "keep the existing test passing"],
+  "acceptanceCriteria": [{"id": "ac1", "text": "npm test passes", "evidence": "test"}],
+  "verificationCommands": ["npm test"],
+  "risk": "medium",
+  "state": "ready"
+}

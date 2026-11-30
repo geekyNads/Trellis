@@ -1,0 +1,32 @@
+[
+  {
+    "id": "b1-add-subtract",
+    "fixture": "repo-empty",
+    "request": "Add a subtract function next to add in src/index.ts and a test that checks it"
+  },
+  {
+    "id": "b2-rename-sum",
+    "fixture": "repo-empty",
+    "request": "Rename the add function to sum everywhere in the repo"
+  },
+  {
+    "id": "b3-negative-bug",
+    "fixture": "repo-empty",
+    "request": "Fix add so it returns the correct result when an argument is negative"
+  },
+  {
+    "id": "b4-greet-empty",
+    "fixture": "repo-existing-agent-files",
+    "request": "Make greet handle an empty name by saying hello to the world"
+  },
+  {
+    "id": "b5-greet-perf",
+    "fixture": "repo-existing-agent-files",
+    "request": "Make the greet function faster without changing its output"
+  },
+  {
+    "id": "b6-greet-docs",
+    "fixture": "repo-existing-agent-files",
+    "request": "Add a short README section that describes greet"
+  }
+]

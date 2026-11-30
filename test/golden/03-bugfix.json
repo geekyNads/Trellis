@@ -1,0 +1,14 @@
+{
+  "id": "task-20261130-0003",
+  "request": "fix add so negative numbers work",
+  "goal": "Make add return correct results for negative numbers",
+  "scope": ["src/index.ts"],
+  "nonGoals": ["change the signature of add"],
+  "constraints": ["keep the export name add"],
+  "assumptions": ["the bug is in src/index.ts"],
+  "requirements": ["add a regression test for negative inputs"],
+  "acceptanceCriteria": [{"id": "ac1", "text": "npm test passes", "evidence": "test"}],
+  "verificationCommands": ["npm run test"],
+  "risk": "low",
+  "state": "ready"
+}

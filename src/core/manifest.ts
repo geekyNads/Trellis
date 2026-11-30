@@ -5,7 +5,8 @@ import { STATE_DIR } from './config.js';
 
 export type ManifestEntry =
   | { path: string; kind: 'created' }
-  | { path: string; kind: 'managed-block'; createdFile: boolean; start: string; end: string; backup?: string };
+  | { path: string; kind: 'managed-block'; createdFile: boolean; start: string; end: string; backup?: string }
+  | { path: string; kind: 'managed-file'; createdFile: boolean; backup?: string };
 
 export interface Manifest {
   version: 1;

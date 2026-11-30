@@ -9,7 +9,9 @@
   "main": "dist/cli/index.js",
   "files": [
     "bin",
-    "dist"
+    "dist",
+    "templates",
+    "benchmark"
   ],
   "engines": {
     "node": ">=22.13"

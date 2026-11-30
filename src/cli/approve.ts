@@ -15,7 +15,8 @@ export function renderInitPlan(changes: PlannedChange[], manifestNote: boolean):
 export function renderUninstallPlan(changes: UninstallChange[]): string {
   const lines = ['Planned removals:'];
   for (const c of changes) {
-    lines.push(`  ${c.action === 'delete' ? '-' : '~'} ${c.path}  — ${c.summary}`);
+    const mark = c.action === 'restore' || c.action === 'strip-block' ? '~' : '-';
+    lines.push(`  ${mark} ${c.path}  — ${c.summary}`);
   }
   return lines.join('\n');
 }
